@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Skull, AlertTriangle, RefreshCw, Trash2, CheckCircle2, XCircle } from 'lucide-react';
+import { Skull, AlertTriangle, RefreshCw, CheckCircle2, XCircle } from 'lucide-react';
 import api from '../services/api';
 
 interface DLQMessage {

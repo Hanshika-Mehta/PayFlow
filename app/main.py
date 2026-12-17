@@ -55,6 +55,26 @@ app.include_router(retry_monitoring.router)
 app.include_router(advanced_monitoring.router)
 
 
+@app.on_event("startup")
+def start_embedded_worker():
+    """Start the payment worker in a background thread when RUN_WORKER_IN_API is set."""
+    if not settings.RUN_WORKER_IN_API:
+        return
+    import threading
+    from app.workers.payment_worker import PaymentWorker
+
+    worker = PaymentWorker()
+    app.state.worker = worker
+    threading.Thread(target=worker.start, name="payment-worker", daemon=True).start()
+
+
+@app.on_event("shutdown")
+def stop_embedded_worker():
+    worker = getattr(app.state, "worker", None)
+    if worker:
+        worker.stop()
+
+
 @app.get("/", tags=["health"])
 def root():
     """

@@ -13,7 +13,7 @@ export default function CreatePayment() {
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
-  const [isReplay, setIsReplay] = useState(false);
+  const [, setIsReplay] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

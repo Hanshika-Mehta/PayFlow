@@ -42,7 +42,7 @@ const RateLimiting = () => {
   const [users, setUsers] = useState<RateLimitedUser[]>([]);
   const [ips, setIPs] = useState<RateLimitedIP[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [, setError] = useState<string | null>(null);
   
   // Mock state for demo
   const [remaining, setRemaining] = useState(76);

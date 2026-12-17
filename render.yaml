@@ -1,0 +1,32 @@
+# Render Blueprint: FastAPI API (with the payment worker running inside it) + Key Value (Redis).
+# Postgres is NOT created here: Render's free Postgres is deleted after 30 days,
+# so use a free Neon database and paste its URL as DATABASE_URL when prompted.
+services:
+  - type: web
+    name: payflow-api
+    region: singapore  # same region as the Neon database (AWS ap-southeast-1)
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: payflow-redis
+    region: singapore  # must match the API so it can use the private network
+          property: connectionString
+      - key: RUN_WORKER_IN_API
+        value: "true"
+      - key: DEBUG
+        value: "false"
+
+  - type: keyvalue
+    name: payflow-redis
+    plan: free
+    ipAllowList: []  # only reachable from your Render services
