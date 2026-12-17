@@ -254,6 +254,9 @@ class PaymentWorker:
                 break
             except Exception as e:
                 logger.error(f"Error in worker loop: {e}")
+                if "NOGROUP" in str(e):
+                    # Redis was wiped (e.g. a free in-memory instance restarted): recreate the group
+                    self._create_consumer_group()
                 time.sleep(5)  # Wait before retrying
     
     def stop(self):

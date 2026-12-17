@@ -42,6 +42,10 @@ class Settings(BaseSettings):
     RATE_LIMIT_PER_USER: int = 100  # requests per minute per user
     RATE_LIMIT_PER_IP: int = 400  # requests per minute per IP
     RATE_LIMIT_WINDOW: int = 60  # window in seconds
+
+    # Run the payment worker as a background thread inside the API process.
+    # Used on hosts whose free tier has no separate background-worker service (e.g. Render).
+    RUN_WORKER_IN_API: bool = False
     
     class Config:
         env_file = ".env"

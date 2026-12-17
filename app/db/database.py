@@ -9,8 +9,11 @@ from app.core.config import settings
 
 # Create database engine
 # echo=True will log all SQL statements (useful for debugging)
+# Some providers hand out "postgres://" URLs, which SQLAlchemy 2 rejects.
+DATABASE_URL = settings.DATABASE_URL.replace("postgres://", "postgresql://", 1)
+
 engine = create_engine(
-    settings.DATABASE_URL,
+    DATABASE_URL,
     echo=settings.DEBUG,
     pool_pre_ping=True  # Verify connections before using them
 )
