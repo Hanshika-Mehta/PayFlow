@@ -59,7 +59,6 @@ const WorkerMonitor = () => {
   }
 
   const statusColor = stats.active_workers > 0 ? '#10b981' : '#94a3b8';
-  const statusBg = stats.active_workers > 0 ? '#f0fdf4' : '#f8fafc';
   const statusText = stats.active_workers > 0 ? '#047857' : '#475569';
   const statusLabel = stats.active_workers > 0 ? 'Active' : 'Idle';
 

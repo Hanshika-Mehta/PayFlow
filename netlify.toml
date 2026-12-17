@@ -1,0 +1,15 @@
+# Netlify hosts only the React frontend (static site).
+# The FastAPI backend, worker, Postgres and Redis must run on a separate host.
+[build]
+  base    = "frontend"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Single-page app: send every route to index.html so React Router can handle it.
+[[redirects]]
+  from   = "/*"
+  to     = "/index.html"
+  status = 200

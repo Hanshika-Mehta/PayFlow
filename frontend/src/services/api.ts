@@ -9,7 +9,8 @@ import type {
   PaymentTimeline,
 } from '../types/payment';
 
-const API_BASE_URL = 'http://localhost:8000';
+// Set VITE_API_URL in Netlify (or .env) to point at the deployed backend.
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
 
 const api = axios.create({
   baseURL: API_BASE_URL,
