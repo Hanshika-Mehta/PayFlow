@@ -19,7 +19,6 @@ services:
         fromService:
           type: keyvalue
           name: payflow-redis
-    region: singapore  # must match the API so it can use the private network
           property: connectionString
       - key: RUN_WORKER_IN_API
         value: "true"
@@ -28,5 +27,6 @@ services:
 
   - type: keyvalue
     name: payflow-redis
+    region: singapore  # must match the API so it can use the private network
     plan: free
     ipAllowList: []  # only reachable from your Render services
